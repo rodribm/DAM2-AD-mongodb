@@ -2,8 +2,8 @@
 // DAM2 - ACCESO A DATOS
 // PRÁCTICA MONGODB - TIENDA ONLINE
 // ============================================================
-// Nombre:
-// Fecha:
+// Nombre: RODRIGO BOTO
+// Fecha: 26/11/2026
 //
 // Escribe debajo de cada enunciado la consulta correspondiente.
 // Utiliza la chuleta de MongoDB como referencia.
@@ -13,26 +13,35 @@
 // ============================================================
 
 // 1. Muestra todas las bases de datos disponibles.
+// show dbs
 
 // 2. Selecciona la base de datos `tienda`.
+// use tienda
 
 // 3. Lista todas sus colecciones.
+// show colections
 
 // 4. Averigua cuántos documentos tiene cada colección.
+// db.(nombre de la colección).countDocuments()
 
 // 5. Muestra todos los productos registrados.
+// db.productos.find()
 
 // 6. Obtén un único producto.
+// db.productos.findOne({por lo que quieras buscar})
 
 // 7. Descubre qué categorías de productos existen.
+// db.categorias.distinct('nombre')
 
 // 8. Muestra únicamente el nombre y el precio de todos los
 // productos, sin mostrar su _id.
+// db.productos.find({}, {nombre: 1, precio: 1})
 
 // BLOQUE 2. CONSULTAS Y FILTROS
 // ============================================================
 
 // 9. Busca todos los productos de informática.
+//
 
 // 10. Encuentra los productos cuyo precio sea superior a 100 €.
 
