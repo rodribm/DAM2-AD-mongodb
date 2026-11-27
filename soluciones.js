@@ -41,23 +41,29 @@
 // ============================================================
 
 // 9. Busca todos los productos de informática.
-//
+// db.productos.find({categoriaId: 'CAT01?})
 
 // 10. Encuentra los productos cuyo precio sea superior a 100 €.
+// db.productos.find({precio : {$gt:100}})
 
 // 11. Busca los productos que cuestan entre 50 € y 500 €,
 // ambos incluidos.
+// db.productos.find({ $and: [{ precio: { $gte:50}}, { precio: { $lte: 500}}]})
 
 // 12. Localiza los productos que no tienen stock.
+// db.productos.find({ stock: { $exists: false}})
 
 // 13. Encuentra los productos con stock superior a 10 unidades
 // y precio inferior a 100 €.
+// db.productos.find({ $and: [{ stock: { $gt: 10}}, { precio: { $lt: 100}}]})
 
 // 14. Busca productos pertenecientes a las categorías
 // `audio` o `movil`.
+// db.productos.find({ $or: [{ categoriaId: 'CAT02'}, { categoriaId: 'CAT03'}]})
 
 // 15. Encuentra los productos que no pertenecen
 // a la categoría `informatica`.
+//
 
 // 16. Busca productos que cuesten menos de 30 € o tengan
 // más de 50 unidades en stock.
