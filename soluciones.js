@@ -63,38 +63,57 @@
 
 // 15. Encuentra los productos que no pertenecen
 // a la categoría `informatica`.
-//
+// db.productos.find({ categoriaId: {$ne: 'CAT01'} })
 
 // 16. Busca productos que cuesten menos de 30 € o tengan
 // más de 50 unidades en stock.
+// db.productos.find({ $or: [{ stock: { $gt: 50}}, { precio: { $lt: 30}}]})
 
 // 17. Encuentra productos cuyo precio no sea superior a 100 €.
+// db.productos.find({precio : {$lte:100}})
 
 // 18. Localiza todos los productos cuyo nombre contenga
 // la palabra `móvil`, sin distinguir mayúsculas de minúsculas.
+// db.productos.find({ nombre: { $regex: 'móvil', $options: 'i' } })
 
 // BLOQUE 3. CAMPOS, TIPOS Y ORDENACIÓN
 // ============================================================
 
 // 19. Encuentra los productos que tienen el campo `descuento`.
+// db.productos.find({ descuento: { $exists: true } })
 
 // 20. Busca los productos que no tienen descuento definido.
+// db.productos.find({ descuento: { $exists: false } })
 
 // 21. Comprueba qué productos tienen el precio almacenado
 // como número.
+// db.productos.find({ precio: { $type: 'number' } })
 
 // 22. Encuentra los productos cuyo precio de venta
 // sea superior a su coste.
+// db.productos.find({ $expr: { $gt: ['$precio', '$coste'] } })
 
 // 23. Ordena los productos del más barato al más caro.
+// db.productos.find().sort({ precio: 1 })
 
 // 24. Obtén los tres productos más caros.
+// db.productos.find().sort({ precio: -1 }).limit(3)
 
 // 25. Muestra los tres productos más baratos que tengan stock.
+// db.productos.find({ stock: { $gt: 0 } }).sort({ precio: 1 }).limit(3)
 
 // 26. Implementa una paginación que muestre tres productos
 // por página, ordenados por _id.
 // Obtén las páginas 1, 2 y 3.
+
+// Página 1
+// db.productos.find().sort({ _id: 1 }).skip(0).limit(3)
+//
+// // Página 2
+// db.productos.find().sort({ _id: 1 }).skip(3).limit(3)
+//
+// // Página 3
+// db.productos.find().sort({ _id: 1 }).skip(6).limit(3)
 
 // BLOQUE 4. INSERCIÓN Y ACTUALIZACIÓN
 // ============================================================
@@ -102,7 +121,7 @@
 
 // 27. Inserta un producto nuevo con código, nombre, categoría,
 // precio, coste, stock y etiquetas.
-
+//
 // 28. Inserta cinco productos adicionales en una única operación.
 
 // 29. Cambia el precio de uno de los productos insertados.
